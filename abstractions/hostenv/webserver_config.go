@@ -4,6 +4,7 @@ type WebServerConfig struct {
 	ServerType     string           `mapstructure:"type" config:"type"`
 	Address        string           `mapstructure:"address" config:"address"`
 	MaxRequestSize int64            `mapstructure:"max_request_size" config:"max_request_size"`
+	ReadBufferSize int64            `mapstructure:"request_buffer_size" config:"request_buffer_size"`
 	Static         StaticConfig     `mapstructure:"static" config:"static"`
 	Tls            HttpServerConfig `mapstructure:"tls" config:"tls"`
 }

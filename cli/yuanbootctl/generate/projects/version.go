@@ -2,7 +2,7 @@ package projects
 
 const (
 	//Application Version, such as v1.x.x pre-release
-	Version = "v1.9.2806"
+	Version = "v1.9.2807"
 	//Application logo
 	Logo = `                                          █████                        █████   
                                            ░░███                        ░░███    

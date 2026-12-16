@@ -38,13 +38,16 @@ func (server *FastHttpServer) Run(context *abstractions.HostBuilderContext) (e e
 
 	fastHttpHandler := NewFastHTTPHandler(context.RequestDelegate.(IRequestDelegate))
 	defaultMaxRequestSize := 100000
+	defaultRequestBufferSize := 64 * 1024
 	if context.HostConfiguration != nil {
 		defaultMaxRequestSize = int(context.HostConfiguration.Server.MaxRequestSize)
+		defaultRequestBufferSize = int(context.HostConfiguration.Server.ReadBufferSize)
 	}
 	server.webserver = &fasthttp.Server{
 		Handler:            fastHttpHandler,
 		KeepHijackedConns:  true,
 		MaxRequestBodySize: defaultMaxRequestSize,
+		ReadBufferSize:     defaultRequestBufferSize,
 	}
 
 	addr := server.Addr
